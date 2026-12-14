@@ -156,6 +156,10 @@
       --text-dim:      #9fb0c0;
       --text-dimmer:   #6f8294;
       --white:         #ffffff;
+      --paper:         #f4f0e8;
+      --ink:           #0f1923;
+      --ink-soft:      #46535f;
+      --gold-deep:     #8a6420;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -342,7 +346,7 @@
     }
 
     .hero-content {
-      max-width: 800px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
@@ -368,6 +372,7 @@
       line-height: 1.1;
       color: var(--text-light);
       margin-bottom: 24px;
+      text-wrap: balance;
     }
 
     .hero-title-accent {
@@ -444,7 +449,6 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      border-bottom: 1px solid var(--gold-dim);
     }
 
     .clients-inner {
@@ -493,14 +497,10 @@
       letter-spacing: 0.15em;
     }
 
-    /* Stats */
+    /* Stats — gold band, the one bright strip near the top of the page */
     .stats {
-      padding: 60px 24px;
-      background-image: linear-gradient(135deg, rgba(10, 20, 29, 0.93) 0%, rgba(19, 31, 43, 0.93) 100%), url('hero-bg.jpg');
-      background-image: linear-gradient(135deg, rgba(10, 20, 29, 0.93) 0%, rgba(19, 31, 43, 0.93) 100%), url('hero-bg.webp');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      padding: 56px 24px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
     }
 
     .stats-inner {
@@ -521,25 +521,27 @@
 
     .stat-number {
       font-family: var(--font-heading);
-      font-size: 48px;
+      font-size: 52px;
       font-weight: 800;
-      color: var(--text-light);
+      line-height: 1.1;
+      color: var(--on-gold);
       margin-bottom: 8px;
+      font-variant-numeric: tabular-nums;
     }
 
     .stat-label {
       font-size: 15px;
-      color: var(--gold-light);
+      color: var(--on-gold);
       max-width: 200px;
       margin: 0 auto;
       line-height: 1.5;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .stat-divider {
       width: 1px;
       height: 80px;
-      background: var(--gold-dim);
+      background: rgba(15, 25, 35, 0.25);
     }
 
     /* Section Header */
@@ -573,6 +575,7 @@
       font-weight: 700;
       color: var(--text-light);
       margin-bottom: 16px;
+      text-wrap: balance;
     }
 
     .section-title-light { color: var(--text-light); }
@@ -597,7 +600,7 @@
       max-width: 1100px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
 
@@ -606,16 +609,28 @@
       background: var(--bg-card);
       border-radius: 4px;
       border: 1px solid var(--gold-dim);
-      transition: transform 0.3s, box-shadow 0.3s;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
       position: relative;
       text-decoration: none;
       color: inherit;
       display: block;
     }
 
-    .service-card:hover {
+    .service-card:hover,
+    .service-card:focus-visible {
       transform: translateY(-6px);
-      box-shadow: 0 20px 50px rgba(196, 146, 58, 0.15);
+      box-shadow: 0 20px 50px rgba(196, 146, 58, 0.18);
+      border-color: var(--gold);
+    }
+
+    .service-card:hover .service-title,
+    .service-card:focus-visible .service-title {
+      color: var(--gold-light);
+    }
+
+    .service-card:hover .service-icon,
+    .service-card:focus-visible .service-icon {
+      transform: scale(1.08);
     }
 
     .service-content {
@@ -629,6 +644,7 @@
       position: absolute;
       top: 28px;
       right: 28px;
+      transition: transform 0.3s;
     }
 
     .service-meta {
@@ -648,6 +664,7 @@
       color: var(--text-light);
       margin-bottom: 12px;
       max-width: calc(100% - 90px);
+      transition: color 0.3s;
     }
 
     .service-desc {
@@ -725,12 +742,26 @@
       position: relative;
     }
 
+    .about-photo {
+      display: block;
+      width: 84%;
+      height: auto;
+      margin-left: auto;
+      border-radius: 4px;
+      border: 1px solid var(--gold-dim);
+    }
+
+    /* Sits over the bottom-left corner of the photo */
     .about-quote {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--bg-card) 100%);
       border: 1px solid var(--gold-dim);
-      padding: 48px;
+      padding: 40px 32px 32px;
       border-radius: 4px;
       position: relative;
+      z-index: 1;
+      width: 84%;
+      margin-top: -72px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
     .quote-icon {
@@ -739,14 +770,14 @@
       color: var(--gold);
       line-height: 1;
       position: absolute;
-      top: 20px;
-      left: 32px;
+      top: 12px;
+      left: 24px;
       opacity: 0.4;
     }
 
     .quote-text {
       color: var(--text-light);
-      font-size: 20px;
+      font-size: 18px;
       line-height: 1.6;
       font-weight: 500;
       position: relative;
@@ -825,46 +856,33 @@
       border-color: transparent transparent transparent var(--on-gold);
     }
 
-    /* Testimonials */
+    /* Testimonials — the one light section, so client words stand apart from our own */
     .testimonials {
       padding: 100px 24px;
-      background-image: linear-gradient(135deg, rgba(10, 20, 29, 0.93) 0%, rgba(15, 25, 35, 0.93) 100%), url('hero-bg.jpg');
-      background-image: linear-gradient(135deg, rgba(10, 20, 29, 0.93) 0%, rgba(15, 25, 35, 0.93) 100%), url('hero-bg.webp');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+      background: var(--paper);
     }
 
-    .testimonials-carousel {
-      max-width: 640px;
+    .testimonials .section-title {
+      color: var(--ink);
+    }
+
+    .testimonials-grid {
+      max-width: 1100px;
       margin: 0 auto;
-    }
-
-    .testimonial-track {
-      display: flex;
-      align-items: flex-start;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-    }
-
-    .testimonial-track::-webkit-scrollbar {
-      display: none;
-    }
-
-    .testimonial-slide {
-      flex: 0 0 100%;
-      scroll-snap-align: center;
-      scroll-snap-stop: always;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
     }
 
     .testimonial-card {
-      background: var(--bg-card);
+      background: var(--white);
       padding: 40px;
       border-radius: 4px;
-      border: 1px solid var(--gold-dim);
-      height: 100%;
+      border: 1px solid rgba(15, 25, 35, 0.1);
+      border-top: 3px solid var(--gold);
+      box-shadow: 0 14px 36px rgba(15, 25, 35, 0.08);
+      display: flex;
+      flex-direction: column;
     }
 
     .testimonial-quote {
@@ -876,8 +894,8 @@
     }
 
     .testimonial-text {
-      color: var(--text-light);
-      font-size: 18px;
+      color: var(--ink);
+      font-size: 17px;
       line-height: 1.7;
       font-style: italic;
     }
@@ -886,48 +904,22 @@
       margin-top: 14px;
     }
 
+    /* Pinned to the bottom so both attributions line up whatever the quote length */
     .testimonial-author {
-      margin-top: 20px;
+      margin-top: auto;
+      padding-top: 24px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--text-dim);
+      color: var(--ink-soft);
     }
 
     .testimonial-author a {
-      color: var(--gold-light);
+      color: var(--gold-deep);
       text-decoration: none;
     }
 
     .testimonial-author a:hover {
       text-decoration: underline;
-    }
-
-    .testimonial-dots {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .testimonial-dot {
-      width: 9px;
-      height: 9px;
-      padding: 0;
-      border: none;
-      border-radius: 50%;
-      background: var(--gold-dim);
-      cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
-    }
-
-    .testimonial-dot:hover {
-      background: var(--gold-light);
-    }
-
-    .testimonial-dot.active {
-      background: var(--gold);
-      transform: scale(1.3);
     }
 
     /* FAQ */
@@ -1033,10 +1025,21 @@
       position: relative;
     }
 
-    .project-card:hover {
+    .project-card:hover,
+    .project-card:focus-visible {
       transform: translateY(-6px);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
       border-color: var(--gold);
+    }
+
+    .project-card:hover .project-name,
+    .project-card:focus-visible .project-name {
+      color: var(--gold-light);
+    }
+
+    .project-card:hover .project-logo,
+    .project-card:focus-visible .project-logo {
+      transform: scale(1.08);
     }
 
     .project-logo {
@@ -1047,6 +1050,7 @@
       height: 70px;
       border-radius: 4px;
       overflow: hidden;
+      transition: transform 0.3s;
     }
 
     .project-logo img {
@@ -1062,6 +1066,7 @@
       color: var(--text-light);
       margin-bottom: 10px;
       max-width: calc(100% - 86px);
+      transition: color 0.3s;
     }
 
     .project-desc {
@@ -1078,52 +1083,6 @@
       color: var(--gold-light);
     }
 
-    /* CTA Banner */
-    .cta-banner {
-      padding: 80px 24px;
-      background-image: linear-gradient(135deg, rgba(10, 20, 29, 0.93) 0%, rgba(10, 20, 29, 0.93) 100%), url('hero-bg.jpg');
-      background-image: linear-gradient(135deg, rgba(10, 20, 29, 0.93) 0%, rgba(10, 20, 29, 0.93) 100%), url('hero-bg.webp');
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      border-top: 1px solid var(--gold-dim);
-      border-bottom: 1px solid var(--gold-dim);
-    }
-
-    .cta-banner-content {
-      max-width: 1000px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-    }
-
-    .cta-banner-title {
-      font-family: var(--font-heading);
-      font-size: clamp(24px, 4vw, 36px);
-      font-weight: 700;
-      color: var(--text-light);
-    }
-
-    .cta-banner-btn {
-      padding: 18px 36px;
-      background: var(--gold);
-      color: var(--on-gold);
-      font-size: 16px;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 4px;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .cta-banner-btn:hover {
-      transform: translateY(-2px);
-      background: var(--gold-light);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    }
-
     /* Contact */
     .contact {
       padding: 100px 24px;
@@ -1135,24 +1094,27 @@
     }
 
     .contact-content {
-      max-width: 600px;
+      max-width: 760px;
       margin: 0 auto;
       text-align: center;
     }
 
     .contact-title {
       font-family: var(--font-heading);
-      font-size: 40px;
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 700;
+      line-height: 1.2;
       color: var(--text-light);
-      margin-bottom: 16px;
+      margin-bottom: 20px;
+      text-wrap: balance;
     }
 
     .contact-subtitle {
       font-size: 18px;
       line-height: 1.6;
       color: var(--text-dim);
-      margin-bottom: 40px;
+      max-width: 600px;
+      margin: 0 auto 40px;
     }
 
     .contact-actions {
@@ -1245,7 +1207,7 @@
     /* Responsive */
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; }
-      .about-visual { position: static; margin-top: 40px; }
+      .about-visual { max-width: 440px; margin: 48px auto 0; }
     }
 
     @media (max-width: 768px) {
@@ -1253,11 +1215,30 @@
       .mobile-menu-btn { display: block; }
       .stats-inner { flex-direction: column; gap: 32px; }
       .stat-divider { display: none; }
-      .cta-banner-content { flex-direction: column; text-align: center; }
       .services-grid { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .testimonial-card { padding: 32px 28px; }
       .footer-content { flex-direction: column; text-align: center; }
       .footer-links { justify-content: center; }
+    }
+
+    /* Scroll reveal. The script adds these classes, so nothing is hidden without it,
+       and it removes them again once an element has finished fading in. */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media print {
+      .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -1299,10 +1280,9 @@
   <section id="hero" class="hero">
     <div class="hero-grid">
       <div class="hero-content">
-        <div class="hero-badge">Workflow Systems Architect</div>
         <h1 class="hero-title">
-          Systems that work
-          <span class="hero-title-accent">harder than you do.</span>
+          Intelligent systems
+          <span class="hero-title-accent">that support your business</span>
         </h1>
         <p class="hero-subtitle">
           Bespoke workflow systems for founders and SMEs, built to do the work of a team you haven't hired.
@@ -1372,26 +1352,10 @@
       <a href="/workflow-build/" class="service-card">
         <div class="service-content">
           <div class="service-meta">Done-for-you</div>
-          <h3 class="service-title">Workflow & Integration Build</h3>
-          <p class="service-desc">Custom-built workflow systems — from process mapping to tool integration to automation pipelines.</p>
+          <h3 class="service-title">Agentic Workflow and AI Integration Buildout</h3>
+          <p class="service-desc">Custom-built workflow systems and purpose-built AI agents — from process mapping to tool integration to automation pipelines.</p>
         </div>
-        <img src="Workflow%20%26%20Integration%20Build.svg" alt="Workflow and Integration Build service icon" class="service-icon">
-      </a>
-      <a href="/agent-build/" class="service-card">
-        <div class="service-content">
-          <div class="service-meta">Custom AI agent</div>
-          <h3 class="service-title">Agent Build</h3>
-          <p class="service-desc">Purpose-built AI agents that handle specific tasks autonomously — intake processing, document generation, lead qualification.</p>
-        </div>
-        <img src="Agent%20Build.svg" alt="Agent Build service icon" class="service-icon">
-      </a>
-      <a href="/webapp-build/" class="service-card">
-        <div class="service-content">
-          <div class="service-meta">Concept to tool</div>
-          <h3 class="service-title">Web App MVP Build</h3>
-          <p class="service-desc">Functional internal tools and prototypes — dashboards, scoring systems, utilities. From idea to working product.</p>
-        </div>
-        <img src="Web%20App%20MVP%20Build.svg" alt="Web App MVP Build service icon" class="service-icon">
+        <img src="Workflow%20%26%20Integration%20Build.svg" alt="Agentic Workflow and AI Integration Buildout service icon" class="service-icon">
       </a>
       <a href="/team-fluency/" class="service-card">
         <div class="service-content">
@@ -1436,6 +1400,7 @@
         </div>
       </div>
       <div class="about-visual">
+        <img src="simo-d.webp" alt="Simo D, founder of BottBott Business Systems" class="about-photo" width="1086" height="1448" loading="lazy">
         <div class="about-quote">
           <span class="quote-icon">"</span>
           <p class="quote-text">Most businesses do not need new tools. They need their existing tools to actually work for them.</p>
@@ -1459,32 +1424,22 @@
   <!-- Testimonials -->
   <section id="testimonials" class="testimonials">
     <div class="section-header">
-      <span class="section-label section-label-dark">What Clients Say</span>
-      <h2 class="section-title section-title-light">Results that speak for themselves</h2>
+      <span class="section-label">What Clients Say</span>
+      <h2 class="section-title">Results that speak for themselves</h2>
     </div>
-    <div class="testimonials-carousel">
-      <div class="testimonial-dots" id="testimonialDots">
-        <button class="testimonial-dot active" onclick="goToTestimonial(0)" aria-label="Show testimonial 1 of 2"></button>
-        <button class="testimonial-dot" onclick="goToTestimonial(1)" aria-label="Show testimonial 2 of 2"></button>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p class="testimonial-text">Simo transformed one of our most time-consuming onboarding processes into an AI-powered workflow that saves us hours every week. Instead of juggling prompts and manual editing, we now have a repeatable system that produces high-quality podcast pitches quickly and consistently. It's become a core part of how Wonderfish operates.</p>
+        <p class="testimonial-author">James Colistra, Founder, <a href="https://wonderfish.xyz/" target="_blank" rel="noopener noreferrer">Wonderfish</a></p>
       </div>
-      <div class="testimonial-track" id="testimonialTrack">
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"</div>
-            <p class="testimonial-text">Simo transformed one of our most time-consuming onboarding processes into an AI-powered workflow that saves us hours every week. Instead of juggling prompts and manual editing, we now have a repeatable system that produces high-quality podcast pitches quickly and consistently. It's become a core part of how Wonderfish operates.</p>
-            <p class="testimonial-author">James Colistra, Founder, <a href="https://wonderfish.xyz/" target="_blank" rel="noopener noreferrer">Wonderfish</a></p>
-          </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">
+          <p>Simon at BottBott Business Systems recently enhanced my business operations and online presence. He set me up with the autoblog system; all I do is record a short voice memo and it handles everything else, drafting to publishing, links and images, fully end to end. The autoblog makes it easy and fast for me to share my 40 years of realestate experience with very little effort, and ensures I'm visible in Google and AI-search.</p>
+          <p>I highly recommend him if you're a business owner who wants to streamline operations, boost online presence, and avoid getting locked into SaaS models.</p>
         </div>
-        <div class="testimonial-slide">
-          <div class="testimonial-card">
-            <div class="testimonial-quote">"</div>
-            <div class="testimonial-text">
-              <p>Simon at BottBott Business Systems recently enhanced my business operations and online presence. He set me up with the autoblog system; all I do is record a short voice memo and it handles everything else, drafting to publishing, links and images, fully end to end. The autoblog makes it easy and fast for me to share my 40 years of realestate experience with very little effort, and ensures I'm visible in Google and AI-search.</p>
-              <p>I highly recommend him if you're a business owner who wants to streamline operations, boost online presence, and avoid getting locked into SaaS models.</p>
-            </div>
-            <p class="testimonial-author">Gregg McElwee, Broker/Agent, <a href="https://realestateandloans.com/" target="_blank" rel="noopener noreferrer">Real Estate & Loans</a></p>
-          </div>
-        </div>
+        <p class="testimonial-author">Gregg McElwee, Broker/Agent, <a href="https://realestateandloans.com/" target="_blank" rel="noopener noreferrer">Real Estate & Loans</a></p>
       </div>
     </div>
   </section>
@@ -1587,21 +1542,13 @@
     </div>
   </section>
 
-  <!-- CTA Banner -->
-  <section class="cta-banner">
-    <div class="cta-banner-content">
-      <h2 class="cta-banner-title">Ready to have systems that actually work for you?</h2>
-      <a href="https://calendly.com/simon-bottbottgenai/30min" target="_blank" rel="noopener noreferrer" class="cta-banner-btn">Book Your Free Strategy Call</a>
-    </div>
-  </section>
-
   <!-- Contact -->
   <section id="contact" class="contact">
     <div class="contact-content">
-      <h2 class="contact-title">Let us Talk</h2>
+      <h2 class="contact-title">Ready to have systems that actually work for you?</h2>
       <p class="contact-subtitle">Book a free 30-minute strategy call. We will diagnose your biggest workflow pain point and see if there is a fit.</p>
       <div class="contact-actions">
-        <a href="https://calendly.com/simon-bottbottgenai/30min" target="_blank" rel="noopener noreferrer" class="contact-btn">Book Your Call</a>
+        <a href="https://calendly.com/simon-bottbottgenai/30min" target="_blank" rel="noopener noreferrer" class="contact-btn">Book Your Free Strategy Call</a>
         <div class="contact-or">or email directly</div>
         <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#115;&#105;&#109;&#111;&#64;&#98;&#111;&#116;&#116;&#98;&#111;&#116;&#116;&#103;&#101;&#110;&#97;&#105;&#46;&#99;&#111;&#109;" class="contact-email">&#115;&#105;&#109;&#111;&#64;&#98;&#111;&#116;&#116;&#98;&#111;&#116;&#116;&#103;&#101;&#110;&#97;&#105;&#46;&#99;&#111;&#109;</a>
       </div>
@@ -1695,41 +1642,70 @@
       });
     }
 
-    // Testimonial carousel — scroll-snap track synced with dot indicators
-    function initTestimonialCarousel() {
-      const track = document.getElementById('testimonialTrack');
-      const dots = document.querySelectorAll('#testimonialDots .testimonial-dot');
-      if (!track || !dots.length) return;
+    // A stat counts up from zero to the figure written in the page
+    function countUp(el) {
+      const match = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/);
+      if (!match || Number(match[2]) === 0) return; // "0" has nothing to count
+      const [, prefix, digits, suffix] = match;
+      const target = Number(digits);
+      const duration = 1400;
+      const startTime = performance.now();
 
-      function setActiveDot(index) {
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      function frame(now) {
+        const elapsed = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - elapsed, 3); // ease-out cubic
+        el.textContent = prefix + Math.round(target * eased) + suffix;
+        if (elapsed < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    // Scroll reveal: sections fade up as they enter the viewport, and the stats
+    // count up as they appear. Skipped entirely for visitors who prefer reduced
+    // motion and for browsers without IntersectionObserver.
+    function initScrollReveal() {
+      if (!('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const selector = [
+        '.clients-inner', '.stat-card', '.section-header', '.service-card',
+        '.about-content', '.about-visual', '.featured-video', '.testimonial-card',
+        '.faq-item', '.project-card', '.contact-content',
+      ].join(',');
+      const fadeMs = 600;
+
+      function onEnter(el) {
+        const stat = el.querySelector('.stat-number');
+        if (stat) countUp(stat);
       }
 
-      function animateScrollTo(target, duration) {
-        const start = track.scrollLeft;
-        const distance = target - start;
-        const startTime = performance.now();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          observer.unobserve(el);
+          el.classList.add('is-visible');
+          onEnter(el);
+          // Hand the element back to its own styles so hover effects are untouched
+          const delayMs = parseFloat(el.style.getPropertyValue('--reveal-delay')) || 0;
+          setTimeout(() => {
+            el.classList.remove('reveal', 'is-visible');
+            el.style.removeProperty('--reveal-delay');
+          }, fadeMs + delayMs + 100);
+        });
+      }, { threshold: 0.15 });
 
-        function step(now) {
-          const elapsed = Math.min((now - startTime) / duration, 1);
-          const eased = 1 - Math.pow(1 - elapsed, 3); // ease-out cubic
-          track.scrollLeft = start + distance * eased;
-          if (elapsed < 1) requestAnimationFrame(step);
+      document.querySelectorAll(selector).forEach((el) => {
+        // Anything already on screen at load stays as it is: no flash of hidden content
+        if (el.getBoundingClientRect().top < window.innerHeight) {
+          onEnter(el);
+          return;
         }
-        requestAnimationFrame(step);
-      }
-
-      window.goToTestimonial = function(index) {
-        if (track.children[index]) animateScrollTo(index * track.clientWidth, 350);
-      };
-
-      let scrollTimeout;
-      track.addEventListener('scroll', () => {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-          const index = Math.round(track.scrollLeft / track.clientWidth);
-          setActiveDot(index);
-        }, 100);
+        // Stagger siblings that arrive together, such as cards in a row
+        const siblings = Array.from(el.parentElement.children).filter((child) => child.matches(selector));
+        el.style.setProperty('--reveal-delay', Math.min(siblings.indexOf(el), 3) * 90 + 'ms');
+        el.classList.add('reveal');
+        observer.observe(el);
       });
     }
 
@@ -1737,7 +1713,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       updateActiveNav();
       initVideoFacade();
-      initTestimonialCarousel();
+      initScrollReveal();
     });
   </script>
 </body>

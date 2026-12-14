@@ -16,6 +16,26 @@
       "destination": "/simo-d.webp",
       "permanent": true
     },
+    {
+      "source": "/agent-build",
+      "destination": "/workflow-build/",
+      "permanent": true
+    },
+    {
+      "source": "/agent-build/",
+      "destination": "/workflow-build/",
+      "permanent": true
+    },
+    {
+      "source": "/webapp-build",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/webapp-build/",
+      "destination": "/#services",
+      "permanent": true
+    },
 
     { "source": "/systems", "destination": "/systems/", "permanent": true },
     { "source": "/autoblog", "destination": "/autoblog/", "permanent": true },
@@ -27,8 +47,6 @@
     { "source": "/strategy-call", "destination": "/strategy-call/", "permanent": true },
     { "source": "/ongoing-support", "destination": "/ongoing-support/", "permanent": true },
     { "source": "/workflow-build", "destination": "/workflow-build/", "permanent": true },
-    { "source": "/agent-build", "destination": "/agent-build/", "permanent": true },
-    { "source": "/webapp-build", "destination": "/webapp-build/", "permanent": true },
     { "source": "/team-fluency", "destination": "/team-fluency/", "permanent": true },
     { "source": "/about", "destination": "/about/", "permanent": true },
     { "source": "/how-we-work", "destination": "/how-we-work/", "permanent": true },
