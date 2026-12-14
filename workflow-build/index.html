@@ -390,6 +390,35 @@
     .prose a { color: var(--gold-light); text-decoration: none; }
     .prose a:hover { text-decoration: underline; }
 
+    /* ── PLATFORMS ── */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 36px;
+    }
+
+    .platform-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 4px;
+      padding: 24px;
+    }
+
+    .platform-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .platform-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-dim);
+    }
+
     /* ── EXPLORE OTHER SERVICES ── */
     .explore-services .section-eyebrow {
       text-align: center;
@@ -554,6 +583,7 @@
       .service-hero-icon { width: 60px; height: 60px; }
       .cta-section { padding: 72px 24px; }
       .explore-grid { grid-template-columns: repeat(3, 1fr); }
+      .platform-grid { grid-template-columns: 1fr; gap: 16px; }
 
       .nav-links a:not(.btn-nav) { display: none; }
       .mobile-menu-btn { display: block; }
@@ -691,6 +721,31 @@
     <h2>How I Approach an Agent Build</h2>
     <div class="prose">
       <p>Every agent I build starts with the workflow, not the technology. What is the task? What are the inputs? What does a correct output look like? What are the edge cases, and what does failure look like? Only once that is fully mapped does the build begin. The result is an agent that operates within a defined scope, executes reliably, and does not require babysitting.</p>
+    </div>
+  </div>
+</section>
+
+
+<section>
+  <div class="container">
+    <p class="section-eyebrow">The platforms</p>
+    <h2>Built Inside the AI Your Team Already Uses</h2>
+    <div class="prose">
+      <p>If your business already runs on an enterprise AI platform, the build happens there. I design and deploy agentic workflows on Microsoft Copilot, Gemini Enterprise, and Claude Enterprise, so your team works in the tools they already know and the work stays inside the environment your IT team has already approved.</p>
+    </div>
+    <div class="platform-grid">
+      <div class="platform-card">
+        <h3>Microsoft Copilot</h3>
+        <p>For teams on Microsoft 365. Agents that work across Outlook, Teams, SharePoint, and Excel.</p>
+      </div>
+      <div class="platform-card">
+        <h3>Gemini Enterprise</h3>
+        <p>For teams on Google Workspace. Agents grounded in Gmail, Drive, Docs, and Sheets.</p>
+      </div>
+      <div class="platform-card">
+        <h3>Claude Enterprise</h3>
+        <p>For teams that work in Claude. Projects, skills, and connectors tuned to your own documents and tools.</p>
+      </div>
     </div>
   </div>
 </section>
