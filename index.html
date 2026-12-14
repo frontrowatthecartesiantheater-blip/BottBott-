@@ -30,6 +30,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
+  <!-- Playfair Display, only the letters of one client wordmark in the Trusted-by strip -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&amp;text=Real%20Estate%20%26%20Loans&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&amp;text=Real%20Estate%20%26%20Loans&amp;display=swap"></noscript>
 
   <!-- JSON-LD -->
   <script type="application/ld+json">
@@ -156,10 +159,6 @@
       --text-dim:      #9fb0c0;
       --text-dimmer:   #6f8294;
       --white:         #ffffff;
-      --paper:         #f4f0e8;
-      --ink:           #0f1923;
-      --ink-soft:      #46535f;
-      --gold-deep:     #8a6420;
       --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
@@ -371,23 +370,13 @@
       font-weight: 800;
       line-height: 1.1;
       color: var(--text-light);
-      margin-bottom: 24px;
+      margin-bottom: 40px;
       text-wrap: balance;
     }
 
     .hero-title-accent {
       color: var(--gold-light);
       display: block;
-    }
-
-    .hero-subtitle {
-      font-size: 19px;
-      line-height: 1.7;
-      color: rgba(245, 247, 249, 0.78);
-      margin-bottom: 40px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     .hero-actions {
@@ -452,7 +441,7 @@
     }
 
     .clients-inner {
-      max-width: 1000px;
+      max-width: 1100px;
       margin: 0 auto;
       text-align: center;
     }
@@ -472,7 +461,7 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 48px;
+      gap: 36px 44px;
     }
 
     .client-logo {
@@ -481,6 +470,68 @@
     }
 
     .client-logo:hover { opacity: 1; }
+
+    /* Client marks are shown as one-colour white versions so they sit together on the dark strip.
+       Heights differ because each mark fills its box differently. */
+    .client-logo-img {
+      display: block;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .client-logo-img--wonderfish { height: 40px; }
+    .client-logo-img--stratdev { height: 42px; }
+    .client-logo-img--lili { height: 22px; }
+
+    /* Real Estate & Loans has no logo file. Its own site sets the name in Playfair Display, so the strip does too. */
+    .client-wordmark--rel {
+      display: block;
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      font-size: 23px;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    /* Five marks fit on one row only on wide screens. Below that: 3 + 2, then a two-column block. */
+    @media (max-width: 1140px) {
+      .clients-grid {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .clients-grid {
+        display: grid;
+        grid-template-columns: repeat(2, auto);
+        justify-content: center;
+        justify-items: center;
+        gap: 32px 56px;
+        max-width: none;
+      }
+
+      .client-logo:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 520px) {
+      .clients-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+      }
+
+      .client-logo-img {
+        max-width: 100%;
+        object-fit: contain;
+      }
+
+      .client-logo-img--wonderfish { height: 32px; }
+      .client-logo-img--stratdev { height: 30px; }
+      .client-logo-img--lili { height: 18px; }
+      .client-logo .client-text { font-size: 16px; }
+      .client-wordmark--rel { font-size: 19px; }
+    }
 
     .client-text {
       font-family: var(--font-heading);
@@ -794,9 +845,40 @@
       background-repeat: no-repeat;
     }
 
-    .featured-video {
-      max-width: 800px;
+    .featured-grid {
+      max-width: 1100px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 24px;
+    }
+
+    .featured-item { margin: 0; }
+
+    .featured-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .featured-show {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .featured-episode {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text-light);
+    }
+
+    .featured-video {
       aspect-ratio: 16 / 9;
       border-radius: 4px;
       overflow: hidden;
@@ -856,14 +938,19 @@
       border-color: transparent transparent transparent var(--on-gold);
     }
 
-    /* Testimonials — the one light section, so client words stand apart from our own */
+    /* Testimonials — gold band like the stats strip, with navy cards so client words stand apart */
     .testimonials {
       padding: 100px 24px;
-      background: var(--paper);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    }
+
+    .testimonials .section-label {
+      background: var(--on-gold);
+      color: var(--gold-light);
     }
 
     .testimonials .section-title {
-      color: var(--ink);
+      color: var(--on-gold);
     }
 
     .testimonials-grid {
@@ -875,12 +962,10 @@
     }
 
     .testimonial-card {
-      background: var(--white);
+      background: var(--bg);
       padding: 40px;
       border-radius: 4px;
-      border: 1px solid rgba(15, 25, 35, 0.1);
-      border-top: 3px solid var(--gold);
-      box-shadow: 0 14px 36px rgba(15, 25, 35, 0.08);
+      box-shadow: 0 18px 44px rgba(15, 25, 35, 0.3);
       display: flex;
       flex-direction: column;
     }
@@ -894,7 +979,7 @@
     }
 
     .testimonial-text {
-      color: var(--ink);
+      color: var(--text-light);
       font-size: 17px;
       line-height: 1.7;
       font-style: italic;
@@ -910,11 +995,11 @@
       padding-top: 24px;
       font-size: 14px;
       font-weight: 600;
-      color: var(--ink-soft);
+      color: var(--text-dim);
     }
 
     .testimonial-author a {
-      color: var(--gold-deep);
+      color: var(--gold-light);
       text-decoration: none;
     }
 
@@ -1218,6 +1303,7 @@
       .services-grid { grid-template-columns: 1fr; }
       .projects-grid { grid-template-columns: 1fr; }
       .testimonials-grid { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: 1fr; }
       .testimonial-card { padding: 32px 28px; }
       .footer-content { flex-direction: column; text-align: center; }
       .footer-links { justify-content: center; }
@@ -1284,9 +1370,6 @@
           Intelligent systems
           <span class="hero-title-accent">that support your business</span>
         </h1>
-        <p class="hero-subtitle">
-          Bespoke workflow systems for founders and SMEs, built to do the work of a team you haven't hired.
-        </p>
         <div class="hero-actions">
           <a href="https://calendly.com/simon-bottbottgenai/30min" target="_blank" rel="noopener noreferrer" class="btn-primary">Book a Strategy Call</a>
           <a href="#services" class="btn-secondary">Explore Services</a>
@@ -1301,13 +1384,19 @@
       <span class="clients-label">Trusted by</span>
       <div class="clients-grid">
         <div class="client-logo">
-          <span class="client-text">wonderfish</span>
+          <img src="assets/images/clients/wonderfish.webp" alt="Wonderfish" class="client-logo-img client-logo-img--wonderfish" width="423" height="96">
         </div>
         <div class="client-logo">
           <span class="client-text">Custom<span class="client-text-accent">Content</span></span>
         </div>
         <div class="client-logo">
-          <span class="client-text client-text-caps">STRATDEV</span>
+          <img src="assets/images/clients/stratdev.svg" alt="StratDev" class="client-logo-img client-logo-img--stratdev" width="1489" height="305">
+        </div>
+        <div class="client-logo">
+          <img src="assets/images/clients/lili-dauphinee.webp" alt="Lili Dauphinee Fine Art" class="client-logo-img client-logo-img--lili" width="406" height="56">
+        </div>
+        <div class="client-logo">
+          <span class="client-wordmark client-wordmark--rel">Real Estate &amp; Loans</span>
         </div>
       </div>
     </div>
@@ -1413,11 +1502,29 @@
   <section id="featured" class="featured">
     <div class="section-header">
       <span class="section-label">Featured</span>
-      <h2 class="section-title">Featured on the AI DIY Podcast</h2>
+      <h2 class="section-title">Featured Podcast Appearances</h2>
     </div>
-    <div class="featured-video" id="videoFacade" role="button" tabindex="0" aria-label="Play video: Simon D on the AI DIY Podcast">
-      <img src="https://i.ytimg.com/vi/EPqU1y5keOU/maxresdefault.jpg" alt="Simon D on the AI DIY Podcast — video thumbnail" class="video-facade-img" loading="lazy">
-      <div class="video-play-btn" aria-hidden="true"></div>
+    <div class="featured-grid">
+      <figure class="featured-item">
+        <div class="featured-video" data-video-id="EPqU1y5keOU" data-video-title="Simon D on the AI DIY Podcast" role="button" tabindex="0" aria-label="Play video: Simon D on the AI DIY Podcast">
+          <img src="https://i.ytimg.com/vi/EPqU1y5keOU/maxresdefault.jpg" alt="Simon D on the AI DIY Podcast — video thumbnail" class="video-facade-img" loading="lazy">
+          <div class="video-play-btn" aria-hidden="true"></div>
+        </div>
+        <figcaption class="featured-caption">
+          <span class="featured-show">AI DIY Podcast</span>
+          <span class="featured-episode">AI Agents and My Digital Employee</span>
+        </figcaption>
+      </figure>
+      <figure class="featured-item">
+        <div class="featured-video" data-video-id="hqYkwSKuc9U" data-video-title="Simo D on The SEO Lab podcast" role="button" tabindex="0" aria-label="Play video: Simo D on The SEO Lab podcast">
+          <img src="https://i.ytimg.com/vi/hqYkwSKuc9U/maxresdefault.jpg" alt="Simo D on The SEO Lab podcast — video thumbnail" class="video-facade-img" loading="lazy">
+          <div class="video-play-btn" aria-hidden="true"></div>
+        </div>
+        <figcaption class="featured-caption">
+          <span class="featured-show">The SEO Lab</span>
+          <span class="featured-episode">CastGhost Founder, AI Automation &amp; Smarter Workflows</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1507,6 +1614,14 @@
       <p class="section-subtitle">Web apps and tools built to solve real problems, just for the fun of it.</p>
     </div>
     <div class="projects-grid">
+      <a href="https://castghost.com" target="_blank" rel="noopener noreferrer" class="project-card">
+        <div class="project-logo">
+          <img src="/systems/icons/icon-castghost.svg" alt="CastGhost icon">
+        </div>
+        <h3 class="project-name">CastGhost</h3>
+        <p class="project-desc">Find the right podcasts and pitch them in your own voice. Search, match and pitch ghostwriting in one workflow, built for busy professionals, indie authors and scrappy founders.</p>
+        <span class="project-link">Visit CastGhost →</span>
+      </a>
       <a href="https://movesmart.world/" target="_blank" rel="noopener noreferrer" class="project-card">
         <div class="project-logo">
           <img src="/systems/icons/icon-movesmart.svg" alt="MoveSmart icon">
@@ -1515,13 +1630,13 @@
         <p class="project-desc">Takes the guesswork out of your international move. Creates a personalized relocation plan tailored to your timeline, budget, and family needs.</p>
         <span class="project-link">Visit MoveSmart →</span>
       </a>
-      <a href="https://substackanalyzer.app" target="_blank" rel="noopener noreferrer" class="project-card">
+      <a href="https://bottbott.substack.com" target="_blank" rel="noopener noreferrer" class="project-card">
         <div class="project-logo">
-          <img src="/systems/icons/icon-substackanalyzer.svg" alt="Substack Analyzer icon">
+          <img src="assets/images/icon-substack.svg" alt="BottBott Substack icon">
         </div>
-        <h3 class="project-name">Substack Analyzer</h3>
-        <p class="project-desc">Cut through newsletter fatigue. Score Substack posts in seconds so you can focus on the best and skip the rest.</p>
-        <span class="project-link">Visit Substack Analyzer →</span>
+        <h3 class="project-name">The BottBott Substack</h3>
+        <p class="project-desc">Weekly writing on AI, automation, and business systems — practical guidance straight from the workshop.</p>
+        <span class="project-link">Read on Substack →</span>
       </a>
       <a href="https://topainews.today" target="_blank" rel="noopener noreferrer" class="project-card">
         <div class="project-logo">
@@ -1530,14 +1645,6 @@
         <h3 class="project-name">Top AI News Today</h3>
         <p class="project-desc">Stay on top of AI. A curated daily feed of the most important AI news, filtered so you don't have to be.</p>
         <span class="project-link">Visit Top AI News Today →</span>
-      </a>
-      <a href="https://bottbott.substack.com" target="_blank" rel="noopener noreferrer" class="project-card">
-        <div class="project-logo">
-          <img src="assets/images/icon-substack.svg" alt="BottBott Substack icon">
-        </div>
-        <h3 class="project-name">The BottBott Substack</h3>
-        <p class="project-desc">Weekly writing on AI, automation, and business systems — practical guidance straight from the workshop.</p>
-        <span class="project-link">Read on Substack →</span>
       </a>
     </div>
   </section>
@@ -1619,26 +1726,30 @@
 
     // YouTube facade — load the real iframe only when clicked
     function initVideoFacade() {
-      const facade = document.getElementById('videoFacade');
-      if (!facade) return;
-
-      function playVideo() {
-        const iframe = document.createElement('iframe');
-        iframe.src = 'https://www.youtube-nocookie.com/embed/EPqU1y5keOU?autoplay=1';
-        iframe.title = 'Simon D on the AI DIY Podcast';
-        iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-        iframe.setAttribute('allowfullscreen', '');
-        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        facade.innerHTML = '';
-        facade.appendChild(iframe);
-      }
-
-      facade.addEventListener('click', playVideo);
-      facade.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          playVideo();
+      document.querySelectorAll('.featured-video[data-video-id]').forEach((facade) => {
+        function playVideo() {
+          if (facade.dataset.playing) return;
+          facade.dataset.playing = 'true';
+          const iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(facade.dataset.videoId) + '?autoplay=1';
+          iframe.title = facade.dataset.videoTitle || 'Podcast video';
+          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+          iframe.setAttribute('allowfullscreen', '');
+          iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+          facade.innerHTML = '';
+          facade.appendChild(iframe);
+          facade.removeAttribute('role');
+          facade.removeAttribute('tabindex');
+          facade.removeAttribute('aria-label');
         }
+
+        facade.addEventListener('click', playVideo);
+        facade.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            playVideo();
+          }
+        });
       });
     }
 
@@ -1669,7 +1780,7 @@
 
       const selector = [
         '.clients-inner', '.stat-card', '.section-header', '.service-card',
-        '.about-content', '.about-visual', '.featured-video', '.testimonial-card',
+        '.about-content', '.about-visual', '.featured-item', '.testimonial-card',
         '.faq-item', '.project-card', '.contact-content',
       ].join(',');
       const fadeMs = 600;
