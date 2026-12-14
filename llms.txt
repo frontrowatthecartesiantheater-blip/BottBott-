@@ -9,7 +9,6 @@ BottBott Business Systems is founded and run by Simo D (https://simod.me/), a Wo
 - [Systems Overview](https://www.bottbottgenai.com/systems/): Explore BottBott's productized AI systems — built once, owned outright, no subscriptions.
 - [Website + Blog Growth Package](https://www.bottbottgenai.com/growth-package/): A search-ready small business website bundled with the BottBott Autoblog.
 - [The Autoblog System](https://www.bottbottgenai.com/autoblog/): Turns a 2-minute voice memo into a published, SEO-optimized blog post in the owner’s voice, every week.
-- [Podcast Pitching](https://www.bottbottgenai.com/podcast-pitching/): Finds podcasts, scores them for fit, and drafts personalized pitch emails for review before sending.
 - [LinkedIn Outreach Pipeline](https://www.bottbottgenai.com/linkedin-outreach-pipeline/): Scores prospects, builds research briefs, and drafts personalized outreach messages.
 - [Warm Outreach System](https://www.bottbottgenai.com/warm-outreach/): Keeps existing relationships personally warm without adding to the owner’s workload.
 - [Lead Prospector](https://www.bottbottgenai.com/lead-prospector/): Finds prospects matching a defined ICP, scores every match, and hands over a contact list.
