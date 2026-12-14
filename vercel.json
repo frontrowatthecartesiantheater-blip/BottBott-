@@ -15,6 +15,26 @@
       "source": "/simon-d.webp",
       "destination": "/simo-d.webp",
       "permanent": true
+    },
+    {
+      "source": "/agent-build",
+      "destination": "/workflow-build/",
+      "permanent": true
+    },
+    {
+      "source": "/agent-build/",
+      "destination": "/workflow-build/",
+      "permanent": true
+    },
+    {
+      "source": "/webapp-build",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/webapp-build/",
+      "destination": "/#services",
+      "permanent": true
     }
   ]
 }
