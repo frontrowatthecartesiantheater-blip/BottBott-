@@ -583,14 +583,21 @@
     .footer-links a:hover { color: var(--gold-light); }
 
     /* ── RESPONSIVE ── */
+    /* Header: below about 900px the links wrapped, so tablets get the menu
+       button too. 1023px matches the homepage, whose header needs more room. */
+    .nav-links a { white-space: nowrap; }
+
+    @media (max-width: 1023px) {
+      .nav-links a:not(.btn-nav) { display: none; }
+      .mobile-menu-btn { display: block; }
+    }
+
     @media (max-width: 768px) {
       section { padding: 56px 0; }
       .hero { padding: 72px 0 64px; }
       .hero-icon { width: 56px; height: 56px; }
       .cta-section { padding: 72px 24px; }
 
-      .nav-links a:not(.btn-nav) { display: none; }
-      .mobile-menu-btn { display: block; }
 
       .footer-inner { flex-direction: column; align-items: flex-start; }
       .footer-links { flex-wrap: wrap; }
